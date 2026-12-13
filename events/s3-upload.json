@@ -1,0 +1,12 @@
+{
+  "Records": [
+    {
+      "eventSource": "aws:s3",
+      "eventName": "ObjectCreated:Put",
+      "s3": {
+        "bucket": { "name": "receipt-scanner-123456789012-receipts" },
+        "object": { "key": "uploads/0f9c2b1e-user-sub/0193b8a1c2d4a1b2c3d4.jpg", "size": 184220 }
+      }
+    }
+  ]
+}

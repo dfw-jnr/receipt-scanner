@@ -1,0 +1,36 @@
+# Manual deploy to AWS. Needs a repository secret AWS_ROLE_ARN: an IAM role that trusts
+# GitHub's OIDC provider for this repo (no long-lived access keys are stored).
+name: Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: Stack name suffix
+        default: dev
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.stage }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - uses: aws-actions/setup-sam@v2
+        with:
+          use-installer: true
+      - uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: eu-central-1
+      - run: sam build
+      - run: >
+          sam deploy --stack-name receipt-scanner-${{ inputs.stage }}
+          --resolve-s3 --capabilities CAPABILITY_IAM
+          --no-confirm-changeset --no-fail-on-empty-changeset

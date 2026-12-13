@@ -1,0 +1,25 @@
+[project]
+name = "receipt-scanner"
+version = "1.0.0"
+description = "Serverless receipt scanner on AWS: S3, Lambda, Textract, DynamoDB, Cognito"
+requires-python = ">=3.13"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["RUF001"]
+
+[tool.coverage.run]
+source = ["src/receipts"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["receipts"]
+known-local-folder = ["conftest", "textract_samples"]

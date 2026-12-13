@@ -1,0 +1,6 @@
+boto3==1.44.23
+moto[s3,dynamodb]==5.2.7
+pytest==9.2.0
+pytest-cov
+ruff==0.17.7
+cfn-lint==1.63.0

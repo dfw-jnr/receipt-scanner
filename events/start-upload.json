@@ -1,0 +1,5 @@
+{
+  "routeKey": "POST /receipts",
+  "requestContext": { "authorizer": { "jwt": { "claims": { "sub": "0f9c2b1e-user-sub" } } } },
+  "body": "{\"contentType\": \"image/jpeg\", \"size\": 184220}"
+}

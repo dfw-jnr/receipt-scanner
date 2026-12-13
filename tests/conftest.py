@@ -31,7 +31,9 @@ def aws():
             KeySchema=[{"AttributeName": "pk", "KeyType": "HASH"}, {"AttributeName": "sk", "KeyType": "RANGE"}],
         )
         s3 = boto3.client("s3")
-        s3.create_bucket(Bucket="receipts-test-bucket", CreateBucketConfiguration={"LocationConstraint": "eu-central-1"})
+        s3.create_bucket(
+            Bucket="receipts-test-bucket", CreateBucketConfiguration={"LocationConstraint": "eu-central-1"}
+        )
         yield s3
         for cached in (store.table, api.s3, processor.textract):
             cached.cache_clear()
